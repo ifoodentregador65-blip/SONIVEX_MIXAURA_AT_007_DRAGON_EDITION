@@ -2,14 +2,14 @@
 void DragonEyeComponent::paint(juce::Graphics& g){
   auto b=getLocalBounds().toFloat(); auto centre=b.getCentre(); float r=juce::jmin(b.getWidth(),b.getHeight())*0.48f;
   // anel metalico externo
-  g.setGradientFill(juce::ColourGradient(juce::Colour(0xff3a3a3a),centre.x,centre.y-r,juce::Colour(0xff0a0a0a),centre.x,centre.y+r,false));
+  g.setGradientFill(juce::ColourGradient(juce::Colour(0xff3a3a3a),juce::Point<float>(centre.x,centre.y-r),juce::Colour(0xff0a0a0a),juce::Point<float>(centre.x,centre.y+r),false));
   g.fillEllipse(centre.x-r,centre.y-r,r*2,r*2);
   g.setColour(juce::Colour(0xffff6a00)); g.drawEllipse(centre.x-r,centre.y-r,r*2,r*2,2.0f);
   // olho recortado em circulo
   juce::Path clip; clip.addEllipse(centre.x-r*0.82f,centre.y-r*0.82f,r*1.64f,r*1.64f);
   g.saveState(); g.reduceClipRegion(clip);
   if(dragonEye.isValid()) g.drawImage(dragonEye, juce::Rectangle<float>(centre.x-r*0.82f,centre.y-r*0.82f,r*1.64f,r*1.64f), juce::RectanglePlacement::fillDestination);
-  else { g.setGradientFill(juce::ColourGradient(juce::Colour(0xffff8800),centre,juce::Colour(0xff220000),centre.x,centre.y+r,true)); g.fillEllipse(clip.getBounds()); }
+  else { g.setGradientFill(juce::ColourGradient(juce::Colour(0xffff8800),centre,juce::Colour(0xff220000),juce::Point<float>(centre.x,centre.y+r),true)); g.fillEllipse(clip.getBounds()); }
   // pupila vertical
   g.setColour(juce::Colours::black); g.fillEllipse(centre.x-r*0.07f,centre.y-r*0.45f,r*0.14f,r*0.9f);
   g.restoreState();

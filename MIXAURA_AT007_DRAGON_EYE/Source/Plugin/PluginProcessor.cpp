@@ -23,6 +23,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout MixauraProcessor::createLayo
   return {ps.begin(),ps.end()};
 }
 void MixauraProcessor::prepareToPlay(double sr,int bs){ engine.prepare(sr,bs); setLatencySamples((int)(sr*0.010)); } // ~10ms janela YIN, reportado ao host
+void MixauraProcessor::releaseResources(){ engine.reset(); }
 void MixauraProcessor::processBlock(juce::AudioBuffer<float>& buf,juce::MidiBuffer&){
   juce::ScopedNoDenormals noDenormals;
   sonivex::Params p;
