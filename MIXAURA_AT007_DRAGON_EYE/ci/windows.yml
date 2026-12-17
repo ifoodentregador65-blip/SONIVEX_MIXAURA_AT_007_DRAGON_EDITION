@@ -1,0 +1,14 @@
+# mover para .github/workflows/windows.yml no repo
+name: Windows VST3
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 --branch 8.0.4 https://github.com/juce-framework/JUCE.git C:/JUCE
+      - run: cmake -S MIXAURA_AT007_DRAGON_EYE -B build -A x64 -DMIXAURA_BUILD_VST3=ON -DJUCE_DIR=C:/JUCE
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+      - uses: actions/upload-artifact@v4
+        with: {name: MIXAURA-AT007-VST3, path: 'build/**/VST3/**'}
